@@ -1,0 +1,1205 @@
+# Serverless AI Assistant — `index.html`
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serverless AI Assistant</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#1f2937;
+}
+
+/* LOGIN */
+#loginPage{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:linear-gradient(135deg,#111827,#4f46e5);
+}
+
+.login-box{
+    width:400px;
+    max-width:100%;
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 20px 60px rgba(0,0,0,.3);
+}
+
+.ai-logo{
+    width:75px;
+    height:75px;
+    margin:auto;
+    border-radius:20px;
+    background:linear-gradient(135deg,#6366f1,#8b5cf6);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:35px;
+    color:white;
+}
+
+.login-box h1{
+    text-align:center;
+    margin-top:15px;
+}
+
+.login-box p{
+    text-align:center;
+    color:#6b7280;
+    margin:8px 0 25px;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:7px;
+}
+
+input{
+    width:100%;
+    padding:13px;
+    border:1px solid #d1d5db;
+    border-radius:9px;
+    outline:none;
+}
+
+input:focus{
+    border-color:#6366f1;
+}
+
+.btn{
+    border:none;
+    border-radius:9px;
+    padding:12px 18px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.primary{
+    background:#4f46e5;
+    color:white;
+}
+
+.full{
+    width:100%;
+}
+
+.demo{
+    margin-top:15px;
+    padding:10px;
+    background:#eef2ff;
+    color:#4338ca;
+    border-radius:8px;
+    text-align:center;
+    font-size:13px;
+}
+
+/* APP */
+#app{
+    display:none;
+}
+
+header{
+    height:70px;
+    background:#111827;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 5%;
+}
+
+.logo-text{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.logo-text span{
+    color:#818cf8;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logout{
+    border:none;
+    background:#ef4444;
+    color:white;
+    padding:9px 15px;
+    border-radius:7px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.container{
+    width:92%;
+    max-width:1250px;
+    margin:auto;
+}
+
+/* DASHBOARD */
+.hero{
+    margin-top:25px;
+    padding:35px;
+    border-radius:20px;
+    color:white;
+    background:linear-gradient(135deg,#4f46e5,#7c3aed);
+}
+
+.hero h2{
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    color:#e0e7ff;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin:25px 0;
+}
+
+.stat{
+    background:white;
+    padding:22px;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,.07);
+}
+
+.stat p{
+    color:#6b7280;
+}
+
+.stat h2{
+    margin-top:10px;
+    color:#4f46e5;
+}
+
+/* MAIN CHAT */
+.main-grid{
+    display:grid;
+    grid-template-columns:270px 1fr;
+    gap:20px;
+    padding-bottom:40px;
+}
+
+.sidebar{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,.07);
+    height:max-content;
+}
+
+.sidebar h3{
+    margin-bottom:15px;
+}
+
+.category{
+    width:100%;
+    padding:11px;
+    border:none;
+    background:#f3f4f6;
+    margin-bottom:8px;
+    border-radius:8px;
+    text-align:left;
+    cursor:pointer;
+}
+
+.category:hover{
+    background:#e0e7ff;
+    color:#4338ca;
+}
+
+.chat-box{
+    background:white;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,.07);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    height:600px;
+}
+
+.chat-header{
+    padding:18px;
+    border-bottom:1px solid #e5e7eb;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.online{
+    color:#16a34a;
+    font-size:13px;
+}
+
+.messages{
+    flex:1;
+    overflow-y:auto;
+    padding:20px;
+}
+
+.message{
+    display:flex;
+    margin-bottom:16px;
+}
+
+.message.user{
+    justify-content:flex-end;
+}
+
+.bubble{
+    max-width:75%;
+    padding:13px 16px;
+    border-radius:15px;
+    line-height:1.5;
+}
+
+.ai .bubble{
+    background:#f3f4f6;
+}
+
+.user .bubble{
+    background:#4f46e5;
+    color:white;
+}
+
+.message small{
+    display:block;
+    margin-top:5px;
+    opacity:.6;
+}
+
+.chat-input{
+    border-top:1px solid #e5e7eb;
+    padding:15px;
+    display:flex;
+    gap:10px;
+}
+
+.chat-input textarea{
+    flex:1;
+    resize:none;
+    height:50px;
+    border:1px solid #d1d5db;
+    border-radius:9px;
+    padding:13px;
+    outline:none;
+}
+
+.send{
+    width:100px;
+}
+
+/* HISTORY */
+.history-item{
+    padding:12px;
+    border-bottom:1px solid #e5e7eb;
+    cursor:pointer;
+    font-size:13px;
+}
+
+.history-item:hover{
+    background:#f9fafb;
+}
+
+.empty{
+    text-align:center;
+    color:#6b7280;
+    padding:40px;
+}
+
+/* TOAST */
+.toast{
+    display:none;
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    background:#111827;
+    color:white;
+    padding:14px 20px;
+    border-radius:9px;
+}
+
+/* DARK MODE */
+body.dark{
+    background:#0f172a;
+    color:#e5e7eb;
+}
+
+body.dark .stat,
+body.dark .sidebar,
+body.dark .chat-box{
+    background:#1e293b;
+}
+
+body.dark .chat-header,
+body.dark .chat-input{
+    border-color:#334155;
+}
+
+body.dark .ai .bubble{
+    background:#334155;
+}
+
+body.dark .category{
+    background:#334155;
+    color:white;
+}
+
+body.dark .history-item{
+    border-color:#334155;
+}
+
+/* RESPONSIVE */
+@media(max-width:800px){
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .main-grid{
+        grid-template-columns:1fr;
+    }
+
+    .sidebar{
+        display:none;
+    }
+
+    .chat-box{
+        height:600px;
+    }
+
+    .header-right span{
+        display:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+
+<div id="loginPage">
+
+<div class="login-box">
+
+<div class="ai-logo">
+🤖
+</div>
+
+<h1>Serverless AI</h1>
+
+<p>AI Assistant Cloud Platform</p>
+
+<form id="loginForm">
+
+<div class="form-group">
+
+<label>Username</label>
+
+<input
+id="username"
+type="text"
+placeholder="Enter username"
+required
+>
+
+</div>
+
+<div class="form-group">
+
+<label>Password</label>
+
+<input
+id="password"
+type="password"
+placeholder="Enter password"
+required
+>
+
+</div>
+
+<button class="btn primary full">
+Login
+</button>
+
+</form>
+
+<div class="demo">
+Demo Login: <b>admin</b> / <b>1234</b>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- APPLICATION -->
+
+<div id="app">
+
+<header>
+
+<div class="logo-text">
+Serverless<span>AI</span>
+</div>
+
+<div class="header-right">
+
+<span>
+Welcome, <b id="userName">Admin</b>
+</span>
+
+<button
+class="btn"
+onclick="toggleDark()">
+🌙
+</button>
+
+<button
+class="logout"
+onclick="logout()">
+Logout
+</button>
+
+</div>
+
+</header>
+
+
+<div class="container">
+
+<section class="hero">
+
+<h2>Welcome to Serverless AI 🤖</h2>
+
+<p>
+Ask questions, generate ideas and analyze information
+using your cloud-based AI assistant.
+</p>
+
+</section>
+
+
+<section class="stats">
+
+<div class="stat">
+
+<p>Total Questions</p>
+
+<h2 id="questionCount">
+0
+</h2>
+
+</div>
+
+<div class="stat">
+
+<p>AI Responses</p>
+
+<h2 id="responseCount">
+0
+</h2>
+
+</div>
+
+<div class="stat">
+
+<p>Saved Conversations</p>
+
+<h2 id="conversationCount">
+0
+</h2>
+
+</div>
+
+</section>
+
+
+<div class="main-grid">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+<h3>AI Tools</h3>
+
+<button
+class="category"
+onclick="setPrompt('Explain cloud computing in simple words')">
+☁️ Cloud Computing
+</button>
+
+<button
+class="category"
+onclick="setPrompt('Explain artificial intelligence')">
+🤖 Artificial Intelligence
+</button>
+
+<button
+class="category"
+onclick="setPrompt('Give me a Python programming example')">
+💻 Programming
+</button>
+
+<button
+class="category"
+onclick="setPrompt('Give me project ideas for students')">
+📚 Project Ideas
+</button>
+
+<button
+class="category"
+onclick="setPrompt('Give me a short motivational message')">
+✨ Motivation
+</button>
+
+<h3 style="margin-top:25px;">
+Recent Questions
+</h3>
+
+<div id="history"></div>
+
+</aside>
+
+
+<!-- CHAT -->
+
+<section class="chat-box">
+
+<div class="chat-header">
+
+<div>
+
+<b>AI Assistant</b>
+
+<div class="online">
+● Serverless AI Online
+</div>
+
+</div>
+
+<button
+class="btn"
+onclick="clearChat()">
+Clear
+</button>
+
+</div>
+
+
+<div
+class="messages"
+id="messages">
+
+<div class="message ai">
+
+<div class="bubble">
+
+Hello! 👋<br><br>
+
+I am your Serverless AI Assistant.
+Ask me about cloud computing, programming,
+AI or project development.
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="chat-input">
+
+<textarea
+id="userInput"
+placeholder="Ask something..."
+onkeydown="handleKey(event)">
+</textarea>
+
+<button
+class="btn primary send"
+onclick="sendMessage()">
+Send
+</button>
+
+</div>
+
+</section>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div
+class="toast"
+id="toast">
+Message
+</div>
+
+
+<script>
+
+/* LOGIN */
+
+document
+.getElementById("loginForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const username =
+document.getElementById("username").value;
+
+const password =
+document.getElementById("password").value;
+
+if(username==="admin" && password==="1234"){
+
+localStorage.setItem(
+"serverlessLogin",
+"true"
+);
+
+localStorage.setItem(
+"serverlessUser",
+username
+);
+
+showApp();
+
+}else{
+
+showToast(
+"Invalid username or password"
+);
+
+}
+
+});
+
+
+function showApp(){
+
+document.getElementById("loginPage")
+.style.display="none";
+
+document.getElementById("app")
+.style.display="block";
+
+document.getElementById("userName")
+.textContent =
+localStorage.getItem("serverlessUser")
+|| "Admin";
+
+loadHistory();
+
+updateStats();
+
+}
+
+
+function logout(){
+
+localStorage.removeItem("serverlessLogin");
+
+document.getElementById("app")
+.style.display="none";
+
+document.getElementById("loginPage")
+.style.display="flex";
+
+}
+
+
+/* CHAT DATA */
+
+let chats =
+JSON.parse(
+localStorage.getItem("aiChats")
+) || [];
+
+
+/* SEND MESSAGE */
+
+function sendMessage(){
+
+const input =
+document.getElementById("userInput");
+
+const text =
+input.value.trim();
+
+if(!text){
+
+showToast("Please enter a question");
+
+return;
+
+}
+
+
+addMessage(
+text,
+"user"
+);
+
+input.value="";
+
+updateStats();
+
+
+// Simulated serverless AI response
+
+setTimeout(function(){
+
+const response =
+generateAIResponse(text);
+
+addMessage(
+response,
+"ai"
+);
+
+saveChat(text,response);
+
+updateStats();
+
+},700);
+
+}
+
+
+/* AI RESPONSE ENGINE */
+
+function generateAIResponse(question){
+
+const q =
+question.toLowerCase();
+
+
+if(
+q.includes("cloud computing")
+){
+
+return `
+☁️ <b>Cloud Computing</b><br><br>
+
+Cloud computing provides computing resources
+such as servers, storage, databases and software
+over the internet.
+
+<b>Examples:</b><br>
+• AWS<br>
+• Microsoft Azure<br>
+• Google Cloud<br>
+• Firebase
+`;
+
+}
+
+
+if(
+q.includes("artificial intelligence") ||
+q.includes("what is ai")
+){
+
+return `
+🤖 <b>Artificial Intelligence</b><br><br>
+
+AI is technology that enables computers to
+perform tasks that normally require human
+intelligence, such as learning, reasoning,
+language understanding and image recognition.
+`;
+
+}
+
+
+if(
+q.includes("python")
+){
+
+return `
+💻 <b>Python Example</b><br><br>
+
+<code>
+name = "Student"<br>
+print("Hello", name)
+</code><br><br>
+
+Python is a popular programming language
+used for web development, automation,
+data science and AI.
+`;
+
+}
+
+
+if(
+q.includes("project")
+){
+
+return `
+📚 <b>Cloud Project Ideas</b><br><br>
+
+1. Cloud Expense Tracker<br>
+2. Cloud Lost & Found<br>
+3. Cloud Blood Bank<br>
+4. Cloud Attendance System<br>
+5. Serverless AI Chatbot<br>
+6. Cloud Photo Gallery
+`;
+
+}
+
+
+if(
+q.includes("motivat")
+){
+
+return `
+✨ <b>Motivation</b><br><br>
+
+Keep learning and building projects.
+Every small improvement brings you closer
+to your goal. 🚀
+`;
+
+}
+
+
+if(
+q.includes("hello") ||
+q.includes("hi")
+){
+
+return `
+👋 Hello!
+
+How can I help you today?
+You can ask me about cloud computing,
+AI, programming or project development.
+`;
+
+}
+
+
+return `
+🤖 <b>Serverless AI Response</b><br><br>
+
+I received your question:
+
+"<b>${escapeHTML(question)}</b>"
+
+For a production version, this frontend can
+send your question to a serverless cloud
+function connected to a real AI model.
+`;
+
+}
+
+
+/* ADD MESSAGE */
+
+function addMessage(text,type){
+
+const messages =
+document.getElementById("messages");
+
+const div =
+document.createElement("div");
+
+div.className =
+"message " + type;
+
+div.innerHTML =
+`
+<div class="bubble">
+${text}
+</div>
+`;
+
+messages.appendChild(div);
+
+messages.scrollTop =
+messages.scrollHeight;
+
+}
+
+
+/* SAVE CHAT */
+
+function saveChat(question,response){
+
+chats.unshift({
+
+question:question,
+
+response:response,
+
+date:new Date().toLocaleString()
+
+});
+
+
+if(chats.length>20){
+
+chats.pop();
+
+}
+
+
+localStorage.setItem(
+"aiChats",
+JSON.stringify(chats)
+);
+
+loadHistory();
+
+}
+
+
+/* HISTORY */
+
+function loadHistory(){
+
+const history =
+document.getElementById("history");
+
+history.innerHTML="";
+
+
+if(chats.length===0){
+
+history.innerHTML =
+`<p style="color:#6b7280;font-size:13px;">
+No questions yet
+</p>`;
+
+return;
+
+}
+
+
+chats.slice(0,6).forEach((chat,index)=>{
+
+const div =
+document.createElement("div");
+
+div.className =
+"history-item";
+
+div.innerHTML =
+"💬 " +
+escapeHTML(
+chat.question.substring(0,35)
+);
+
+div.onclick=function(){
+
+addMessage(
+chat.question,
+"user"
+);
+
+addMessage(
+chat.response,
+"ai"
+);
+
+};
+
+history.appendChild(div);
+
+});
+
+}
+
+
+/* SET PROMPT */
+
+function setPrompt(prompt){
+
+document.getElementById("userInput")
+.value=prompt;
+
+document.getElementById("userInput")
+.focus();
+
+}
+
+
+/* ENTER KEY */
+
+function handleKey(event){
+
+if(
+event.key==="Enter" &&
+!event.shiftKey
+){
+
+event.preventDefault();
+
+sendMessage();
+
+}
+
+}
+
+
+/* CLEAR CHAT */
+
+function clearChat(){
+
+document.getElementById("messages")
+.innerHTML=`
+
+<div class="message ai">
+
+<div class="bubble">
+
+Chat cleared. 👋<br><br>
+
+How can I help you?
+
+</div>
+
+</div>
+
+`;
+
+}
+
+
+/* STATISTICS */
+
+function updateStats(){
+
+document.getElementById(
+"questionCount"
+).textContent=chats.length;
+
+document.getElementById(
+"responseCount"
+).textContent=chats.length;
+
+document.getElementById(
+"conversationCount"
+).textContent=chats.length;
+
+}
+
+
+/* DARK MODE */
+
+function toggleDark(){
+
+document.body.classList.toggle("dark");
+
+localStorage.setItem(
+"darkMode",
+document.body.classList.contains("dark")
+);
+
+}
+
+
+/* TOAST */
+
+function showToast(message){
+
+const toast =
+document.getElementById("toast");
+
+toast.textContent=message;
+
+toast.style.display="block";
+
+setTimeout(()=>{
+
+toast.style.display="none";
+
+},2500);
+
+}
+
+
+/* SECURITY */
+
+function escapeHTML(text){
+
+return String(text)
+
+.replace(/&/g,"&amp;")
+
+.replace(/</g,"&lt;")
+
+.replace(/>/g,"&gt;")
+
+.replace(/"/g,"&quot;")
+
+.replace(/'/g,"&#039;");
+
+}
+
+
+/* AUTO LOGIN */
+
+if(
+localStorage.getItem("serverlessLogin")
+==="true"
+){
+
+showApp();
+
+}
+
+
+/* DARK MODE */
+
+if(
+localStorage.getItem("darkMode")
+==="true"
+){
+
+document.body.classList.add("dark");
+
+}
+
+</script>
+
+</body>
+</html>
+```
